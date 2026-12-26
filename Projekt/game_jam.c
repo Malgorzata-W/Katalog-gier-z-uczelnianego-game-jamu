@@ -36,15 +36,14 @@ void load_game(const char *path, Node *head){
     }
     Node *p = head;
     while(p != NULL){
-        fprintf(file, "%d %s %s %s %d\n",
+        fprintf(file, "%d %s %s %s ",
                 p->id,
                 p->game_name,
                 p->team_name,
-                p->game_type_to_str(s.type),
-                scores_count);
-        for (int i = 0; i < scores_count; i++) {
+                game_type_to_str(p->type));
+        for (int i = 0; i < sizeof(p->scores); i++) {
             int val = (p->scores != NULL) ? p->scores[i] : 0;
-            fprintf(file, ";%d", val);
+            fprintf(file, "%d", val);
         }
         fprintf(file, "\n");
 
