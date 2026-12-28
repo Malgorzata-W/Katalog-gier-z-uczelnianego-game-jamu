@@ -7,7 +7,7 @@ typedef enum{
 }type_of_game;
 
 typedef struct Node{
-    int id;
+    const int id;
     char game_name[80];
     char team_name[60];
     type_of_game type;
