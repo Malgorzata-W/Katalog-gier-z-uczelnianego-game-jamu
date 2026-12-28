@@ -51,3 +51,13 @@ void load_game(const char *path, Node *head){
     }
     fclose(file);
 }
+
+Node *free_list(Node *head){
+    Node *p = head;
+    while (p != NULL) {
+        Node *next = p->next;
+        free(p);
+        p = next;
+    }
+    return NULL;
+}
