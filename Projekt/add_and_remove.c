@@ -30,5 +30,10 @@ Node *push_back(Node *head, int id, char game_name[80], char team_name[60],
     }
 
 Node *remove_by_id(Node *head, int id){
-    
+    while (head != NULL && ) {
+        Node* next = head->next;
+        free(head);
+        head = next;
+}
+
 }
