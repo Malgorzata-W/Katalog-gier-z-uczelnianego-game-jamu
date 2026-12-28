@@ -27,4 +27,6 @@ void print_list(Node *head);
 //zapis listy do pliku//
 void load_game(const char *path, Node *head);
 
+Node *free_list(Node *head);
+
 #endif

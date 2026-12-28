@@ -6,13 +6,16 @@
 #include <string.h>
 
 Node *push_back(Node *head, int id, char game_name[80], char team_name[60],
-                type_of_game type){
+                type_of_game type, int *scores){
     Node *n = malloc(sizeof(Node));
     if (n == NULL)
         return head;
 
     n->id = id;
-    n->rad = rad;
+    n->game_name = game_name;
+    n->team_name = team_name;
+    n->type = type;
+    n->scores = NULL;
     n->next = NULL;
 
     if (head == NULL)
@@ -24,4 +27,8 @@ Node *push_back(Node *head, int id, char game_name[80], char team_name[60],
     }
     p->next = n;
     return head;
-                }
+    }
+
+Node *remove_by_id(Node *head, int id){
+    
+}
