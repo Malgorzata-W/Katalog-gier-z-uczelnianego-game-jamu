@@ -29,11 +29,28 @@ Node *push_back(Node *head, int id, char game_name[80], char team_name[60],
     return head;
     }
 
-Node *remove_by_id(Node *head, int id){
-    while (head != NULL && ) {
+Node *remove_by_id(Node *head, int x){
+    while (head != NULL && head->id == x) {
         Node* next = head->next;
         free(head);
         head = next;
-}
+    }
 
+    if(head == NULL){
+        return NULL;
+    }
+
+    Node* p = head;
+    while(p->next != NULL){
+        if(p->next->id == x){
+            Node* to_delete = p->next;
+            p->next = to_delete->next;
+            free(to_delete);
+        }
+        else{
+            p = p->next;
+        }
+    }
+
+    return head;
 }
