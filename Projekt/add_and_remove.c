@@ -12,8 +12,8 @@ Node *push_back(Node *head, int id, char game_name[80], char team_name[60],
         return head;
 
     n->id = id;
-    n->game_name = game_name;
-    n->team_name = team_name;
+    n->game_name[80] = game_name;
+    n->team_name[60] = team_name;
     n->type = type;
     n->scores = NULL;
     n->next = NULL;
