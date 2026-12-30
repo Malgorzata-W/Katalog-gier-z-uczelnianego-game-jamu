@@ -16,3 +16,5 @@ typedef struct{
 }filtred;
 
 struct filtred *filtr(Node *head, int choice);
+
+#endif
