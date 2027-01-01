@@ -1,4 +1,5 @@
 #include "change.h"
+#include "game_jam.h"
 
 #include <stdio.h>
 #include <stdlib.h>
