@@ -15,11 +15,24 @@ void find(Node *head, int x){
 }
 
 struct filtred *filtr(Node *head, int choice){
+    size_t n = sizeof(filtred);
     for(Node *p = head; p != NULL; p = p->next){
-        if(p->type == 1){
+        if(choice == 1){
             if(p->type == DIGITAL_GAME){
-                filtred *arr_of_digital = malloc(sizeof(filtred));
-                
+                filtred *arr_of_digital = calloc(n, n);
+                for(int i = 0; i < sizeof(arr_of_digital); i++){
+                    arr_of_digital[i] = (filtred){p->id, p->game_name, p->team_name, p->type, p->scores};
+                }
+                return arr_of_digital;
+            }
+        }
+        else if(choice == 2){
+            if(p->type == BOARD_GAME){
+                filtred *arr_of_board = calloc(n, n);
+                for(int i = 0; i < sizeof(arr_of_board); i++){
+                    arr_of_board[i] = (filtred){p->id, p->game_name, p->team_name, p->type, p->scores};
+                }
+                return arr_of_board;
             }
         }
     }
